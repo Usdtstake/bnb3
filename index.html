@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>BNBStake — Testnet Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BNB<span class="gold">STAKE</span><small>TESTNET DEMO</small></span></a>
+      <div class="top-actions"><span class="network"><i></i>BSC Testnet</span><button id="connectBtn" class="btn btn-outline">Connect Wallet</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">DECENTRALIZED FINANCE • DEMO ENVIRONMENT</span>
+          <h1>Make your crypto<br><em>work smarter.</em></h1>
+          <p>Explore a staking dashboard prototype on BNB Smart Chain Testnet. All returns and commission figures on this page are simulations, not investment offers or guarantees.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#calculator">Explore calculator <span>↗</span></a><span class="secure-note">◈ No real funds accepted</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="card-head"><span>DEMO PLAN</span><span class="pill">SIMULATED</span></div>
+          <div class="big-rate">0.8<span>%</span></div>
+          <div class="rate-label">Illustrative daily rate</div>
+          <div class="hero-divider"></div>
+          <div class="plan-row"><span>Term</span><b>250 days</b></div>
+          <div class="plan-row"><span>Illustrative simple return</span><b>200%</b></div>
+          <div class="plan-row"><span>Minimum used in calculator</span><b>$10</b></div>
+          <p class="tiny">A mathematical example only. No yield source or payment capacity is represented.</p>
+        </div>
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat"><span class="stat-icon">◉</span><div><small>Wallet</small><b id="walletShort">Not connected</b></div></article>
+        <article class="stat"><span class="stat-icon">◇</span><div><small>Network</small><b id="networkStatus">Not checked</b></div></article>
+        <article class="stat"><span class="stat-icon">⌁</span><div><small>Demo balance</small><b>$0.00</b></div></article>
+        <article class="stat"><span class="stat-icon">◎</span><div><small>Contract status</small><b>Not deployed</b></div></article>
+      </section>
+
+      <section class="section" id="calculator">
+        <div class="section-title"><div><span class="eyebrow">01 / ESTIMATOR</span><h2>Staking calculator</h2></div><span class="section-note">Local simulation only</span></div>
+        <div class="two-col">
+          <div class="panel">
+            <label for="amount">Illustrative deposit amount (USDT)</label>
+            <div class="amount-wrap"><span>$</span><input id="amount" type="number" min="10" step="1" value="100"></div>
+            <input id="amountRange" type="range" min="10" max="10000" step="10" value="100">
+            <div class="range-labels"><span>$10</span><span>$10,000</span></div>
+            <div class="input-grid"><div><small>Daily rate</small><b>0.8%</b></div><div><small>Duration</small><b>250 days</b></div></div>
+            <div class="warning">This calculator does not create a deposit, stake tokens, or promise that funds will be available.</div>
+          </div>
+          <div class="panel result-panel">
+            <small class="muted">Illustrative total rewards</small>
+            <div class="result" id="rewards">$200.00</div>
+            <div class="result-lines"><div><span>Example principal</span><b id="principal">$100.00</b></div><div><span>Simple rewards (0.8% × 250)</span><b id="rewardLine">$200.00</b></div><div class="total"><span>Principal + rewards*</span><b id="total">$300.00</b></div></div>
+            <p class="tiny">*Shown for arithmetic clarity only. The described model does not allow principal withdrawal. No real claim or balance is created.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><div><span class="eyebrow">02 / COMMISSION MODEL</span><h2>Referral breakdown</h2></div><span class="section-note">Illustrative allocation</span></div>
+        <div class="panel">
+          <div class="commission-top"><div><small>Example deposit</small><b id="commissionBase">$100.00</b></div><div class="total-commission"><small>Referral + developer allocation</small><b>14%</b></div></div>
+          <div class="commission-list">
+            <div class="commission-row"><span><i class="dot d1"></i>Developer wallet</span><b>2% <small id="devAmount">$2.00</small></b></div>
+            <div class="commission-row"><span><i class="dot d2"></i>Level 1</span><b>5% <small id="l1">$5.00</small></b></div>
+            <div class="commission-row"><span><i class="dot d3"></i>Level 2</span><b>3% <small id="l2">$3.00</small></b></div>
+            <div class="commission-row"><span><i class="dot d4"></i>Level 3</span><b>2% <small id="l3">$2.00</small></b></div>
+            <div class="commission-row"><span><i class="dot d5"></i>Level 4</span><b>1% <small id="l4">$1.00</small></b></div>
+            <div class="commission-row"><span><i class="dot d6"></i>Level 5</span><b>1% <small id="l5">$1.00</small></b></div>
+          </div>
+          <p class="warning">Missing referral levels are shown as redirected to the developer wallet in this proposed model. This is a high-risk referral structure and is not enabled for payments in this demo.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><div><span class="eyebrow">03 / WALLET</span><h2>Connect to testnet</h2></div></div>
+        <div class="panel wallet-panel">
+          <div><div class="wallet-symbol">⬡</div><h3>Connect your Web3 wallet</h3><p class="muted">Connect MetaMask to display your public address and verify the selected chain. This demo does not request token approvals or transfer funds.</p></div>
+          <button id="connectBtn2" class="btn btn-primary">Connect MetaMask</button>
+        </div>
+        <div id="walletMessage" class="message" role="status">Wallet not connected.</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><div><span class="eyebrow">04 / PROJECT STATUS</span><h2>Demo modules</h2></div></div>
+        <div class="module-grid">
+          <div class="module"><span>01</span><b>Wallet connection</b><small>Public address and chain check</small><em class="tag ready">UI ready</em></div>
+          <div class="module"><span>02</span><b>Reward estimator</b><small>Local arithmetic simulation</small><em class="tag ready">UI ready</em></div>
+          <div class="module"><span>03</span><b>Referral preview</b><small>5-level commission display</small><em class="tag ready">UI ready</em></div>
+          <div class="module"><span>04</span><b>Real staking</b><small>Requires audited token + contract</small><em class="tag pending">Not enabled</em></div>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">B</span><span>BNB<span class="gold">STAKE</span></span></a><span>Educational testnet prototype · Not an investment product</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
